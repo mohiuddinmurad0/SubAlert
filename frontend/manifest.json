@@ -1,0 +1,25 @@
+{
+  "name": "SubAlert \u2014 Subscription & Renewal Tracker",
+  "short_name": "SubAlert",
+  "description": "Track subscription renewal dates with MongoDB backend & Firebase push notifications.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubAlert — Subscription & Renewal Reminder</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SubAlert" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .toast-enter { animation: slideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .badge-pulse { animation: pulseGlow 2.2s infinite; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-none">SubAlert</h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Subscription & Renewal Tracker</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="installAppBtn" title="Install as Phone App (PWA)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/80 transition-colors">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
+
+        <button id="themeToggle" title="Toggle Dark Mode" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="moon" class="w-4.5 h-4.5 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4.5 h-4.5 hidden dark:block"></i>
+        </button>
+
+        <button id="notifBellBtn" title="Notifications" class="relative p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="bell" class="w-4.5 h-4.5"></i>
+          <span id="notifBadge" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center badge-pulse">0</span>
+        </button>
+
+        <button id="exportBtn" title="Export Backup" class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Export</span>
+        </button>
+
+        <button id="addSubBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-500/25 transition-all active:scale-95">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Add <span class="hidden sm:inline">Subscription</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+
+    <!-- Active Alert Banner -->
+    <div id="alertBanner" class="hidden rounded-2xl border border-amber-200 dark:border-amber-800/70 bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-950/50 dark:to-orange-950/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+          <i data-lucide="bell-ring" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <p id="alertBannerTitle" class="text-sm font-semibold text-amber-900 dark:text-amber-200"></p>
+          <p id="alertBannerDesc" class="text-xs text-amber-800/80 dark:text-amber-300/80 mt-0.5"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0 pl-12 sm:pl-0">
+        <button id="viewAlertsBtn" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-colors">
+          View Alerts
+        </button>
+        <button id="dismissBannerBtn" class="p-1.5 rounded-lg text-amber-700 dark:text-amber-300 hover:bg-amber-200/50 dark:hover:bg-amber-800/40 transition-colors" title="Dismiss banner">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Active Subs</span>
+          <span class="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+        <p id="kpiTotal" class="text-2xl font-bold mt-2 tracking-tight">0</p>
+        <p id="kpiTotalSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Tracked items</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Due Soon</span>
+          <span class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <i data-lucide="clock-alert" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+        <p id="kpiDueSoon" class="text-2xl font-bold mt-2 tracking-tight text-amber-600 dark:text-amber-400">0</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Inside alert window</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Overdue / Today</span>
+          <span class="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+            <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+        <p id="kpiOverdue" class="text-2xl font-bold mt-2 tracking-tight text-rose-600 dark:text-rose-400">0</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Needs renewal</p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Est. Monthly</span>
+          <span class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+        <p id="kpiMonthly" class="text-xl sm:text-2xl font-bold mt-2 tracking-tight truncate">৳0</p>
+        <p id="kpiMonthlySub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Normalized spend</p>
+      </div>
+    </section>
+
+    <!-- View Tabs + Controls -->
+    <section class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Tabs -->
+      <div class="inline-flex p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 w-fit">
+        <button data-tab="list" class="tab-btn active flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm">
+          <i data-lucide="list" class="w-3.5 h-3.5"></i>
+          List
+        </button>
+        <button data-tab="calendar" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+          Calendar
+        </button>
+        <button data-tab="analytics" class="tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <i data-lucide="pie-chart" class="w-3.5 h-3.5"></i>
+          Analytics
+        </button>
+      </div>
+
+      <!-- Browser Notification CTA & Import -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="firebaseSetupBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-orange-200 dark:border-orange-800/80 bg-orange-50/80 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 hover:bg-orange-100 dark:hover:bg-orange-900/50 transition-colors">
+          <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+          <span id="firebaseBtnLabel">Firebase Push</span>
+        </button>
+        <button id="enableNotifBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors">
+          <i data-lucide="bell-plus" class="w-3.5 h-3.5"></i>
+          <span id="enableNotifLabel">Enable Browser Alerts</span>
+        </button>
+        <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>Import JSON</span>
+          <input id="importInput" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </section>
+
+    <!-- LIST VIEW -->
+    <section id="tabList" class="space-y-4">
+      <!-- Search & Filter Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3 sm:p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="Search subscriptions, categories, or notes..." class="w-full pl-9 pr-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500" />
+          </div>
+          <select id="sortSelect" class="px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+            <option value="soonest">Sort: Soonest Date</option>
+            <option value="latest">Sort: Latest Date</option>
+            <option value="name">Sort: Name (A–Z)</option>
+            <option value="price">Sort: Highest Price</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button data-filter="all" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white transition-colors">All</button>
+          <button data-filter="due_soon" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Due Soon</button>
+          <button data-filter="overdue" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Overdue / Today</button>
+          <button data-filter="active" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Safe / Active</button>
+          <button data-filter="monthly" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Monthly</button>
+          <button data-filter="yearly" class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Yearly</button>
+        </div>
+      </div>
+
+      <!-- Subscription Grid -->
+      <div id="subGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 sm:gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="calendar-plus" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-sm font-semibold">No matching subscriptions</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xs mx-auto">Add a subscription date or clear your filters to see upcoming renewal notifications.</p>
+        <button id="emptyAddBtn" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors">
+          + Add First Subscription
+        </button>
+      </div>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section id="tabCalendar" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 id="calMonthLabel" class="text-base sm:text-lg font-bold"></h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Click any highlighted date to view or add renewals</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="calPrev" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button id="calToday" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            Today
+          </button>
+          <button id="calNext" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div id="calGrid" class="grid grid-cols-7 gap-1 sm:gap-1.5"></div>
+
+      <!-- Selected Day Panel -->
+      <div id="calDayPanel" class="hidden pt-3 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex items-center justify-between mb-2">
+          <h3 id="calDayTitle" class="text-sm font-semibold"></h3>
+          <button id="calDayAddBtn" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">+ Add on this date</button>
+        </div>
+        <div id="calDayList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS VIEW -->
+    <section id="tabAnalytics" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <h3 class="text-sm font-bold mb-1">Monthly Spend by Category</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Normalized to BDT equivalent (approx. rates)</p>
+        <div class="relative h-64">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <h3 class="text-sm font-bold mb-1">Upcoming Renewals Breakdown</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Subscriptions grouped by urgency</p>
+        <div class="relative h-64">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-2 pb-6 text-center text-[11px] text-slate-400 dark:text-slate-500">
+      Data is saved locally in your browser. Use <strong>Export</strong> anytime to back up your renewal dates.
+    </footer>
+  </main>
+
+  <!-- ADD / EDIT MODAL -->
+  <div id="subModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 id="modalTitle" class="text-base font-bold">Add Subscription</h2>
+        <button id="closeSubModal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4.5 h-4.5"></i>
+        </button>
+      </div>
+
+      <form id="subForm" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="subId" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Subscription / Service Name *</label>
+          <input id="subName" type="text" required placeholder="e.g., Netflix, ChatGPT Plus, Domain, Wi-Fi Bill" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Renewal / Expiry Date *</label>
+            <input id="subDate" type="date" required class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Notify Me Before (Days) *</label>
+            <select id="subNotifyDays" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="1">1 day before</option>
+              <option value="2">2 days before</option>
+              <option value="3" selected>3 days before</option>
+              <option value="5">5 days before</option>
+              <option value="7">7 days before (1 week)</option>
+              <option value="14">14 days before (2 weeks)</option>
+              <option value="30">30 days before (1 month)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Price</label>
+            <input id="subPrice" type="number" step="0.01" min="0" placeholder="0" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Currency</label>
+            <select id="subCurrency" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="BDT">BDT (৳)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Billing Cycle</label>
+            <select id="subCycle" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="monthly">Monthly</option>
+              <option value="quarterly">Quarterly (3 mo)</option>
+              <option value="yearly">Yearly</option>
+              <option value="onetime">One-time / Expiry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Category</label>
+            <select id="subCategory" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="Entertainment">Entertainment</option>
+              <option value="Software">Software / AI</option>
+              <option value="Utility">Internet & Utility</option>
+              <option value="Hosting">Domain & Hosting</option>
+              <option value="Fitness">Fitness & Health</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-1">
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <input id="subAutoRenew" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+              <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Auto-renew enabled</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Notes (optional)</label>
+          <textarea id="subNotes" rows="2" placeholder="Payment card, account email, or cancellation note..." class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" id="cancelSubBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors">Save Subscription</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFICATION DRAWER -->
+  <div id="notifDrawer" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-4.5 h-4.5 text-amber-500"></i>
+            Renewal Alerts
+          </h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Subscriptions nearing expiry or overdue</p>
+        </div>
+        <button id="closeNotifDrawer" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4.5 h-4.5"></i>
+        </button>
+      </div>
+
+      <div id="notifList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-slate-50/70 dark:bg-slate-950/40">
+        <button id="testNotifBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-900 transition-colors">
+          Test Notification
+        </button>
+        <button id="markAllReadBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+          Clear Dismissed Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5">
+      <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
+        <i data-lucide="trash-2" class="w-5 h-5"></i>
+      </div>
+      <h3 class="text-base font-bold">Delete Subscription?</h3>
+      <p id="deleteModalText" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+      <div class="flex items-center justify-end gap-2 mt-5">
+        <button id="cancelDeleteBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+        <button id="confirmDeleteBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE PUSH MODAL -->
+  <div id="firebaseModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center">
+            <i data-lucide="flame" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold leading-tight">Firebase Push Notifications (FCM)</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Background alerts even when app is closed</p>
+          </div>
+        </div>
+        <button id="closeFirebaseModal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4.5 h-4.5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 overflow-y-auto text-xs">
+        <div id="fcmStatusBanner" class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="fcmStatusDot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            <span id="fcmStatusText" class="font-semibold text-slate-700 dark:text-slate-200">Not configured yet</span>
+          </div>
+          <button id="fcmDisconnectBtn" type="button" class="hidden text-[11px] font-semibold text-rose-600 dark:text-rose-400 hover:underline">Disconnect</button>
+        </div>
+
+        <form id="firebaseConfigForm" class="space-y-3">
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Firebase Config (JSON)</label>
+            <textarea id="fcmConfigInput" rows="5" placeholder='{
+  "apiKey": "YOUR_API_KEY",
+  "authDomain": "your-app.firebaseapp.com",
+  "projectId": "your-app",
+  "storageBucket": "your-app.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}' class="w-full px-3 py-2 rounded-xl font-mono text-[11px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/40"></textarea>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Web Push Certificate (VAPID Key)</label>
+            <input id="fcmVapidInput" type="text" placeholder="Paste your Public VAPID key from Firebase Console..." class="w-full px-3 py-2 rounded-xl font-mono text-[11px] bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-orange-500/40" />
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" id="saveFcmBtn" class="flex-1 py-2.5 rounded-xl text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 shadow-sm transition-colors">
+              Save &amp; Enable FCM Push
+            </button>
+            <button type="button" id="syncCloudBtn" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+              Sync Now
+            </button>
+          </div>
+        </form>
+
+        <div id="fcmTokenBox" class="hidden rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/30 p-3 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-emerald-800 dark:text-emerald-300">Your Device FCM Token</span>
+            <button type="button" id="copyFcmTokenBtn" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Copy Token</button>
+          </div>
+          <p id="fcmTokenValue" class="font-mono text-[10px] break-all text-emerald-900/80 dark:text-emerald-200/80"></p>
+        </div>
+
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          Deploy <strong>subalert-firebase-pwa.zip</strong> to Vercel and add your Firebase Admin key as an environment variable to trigger daily background push notifications automatically at 9:00 AM BST.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PWA INSTALL MODAL -->
+  <div id="installModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold leading-tight">Install SubAlert on Phone</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Works like a native app (PWA)</p>
+          </div>
+        </div>
+        <button id="closeInstallModal" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4.5 h-4.5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="installStatusBox" class="hidden rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 p-3 flex items-center gap-2.5">
+          <i data-lucide="check-circle-2" class="w-4.5 h-4.5 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+          <p class="text-xs font-medium text-emerald-800 dark:text-emerald-300">SubAlert is already installed on your device!</p>
+        </div>
+
+        <button id="triggerNativeInstallBtn" class="hidden w-full py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm flex items-center justify-center gap-2 transition-colors">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          Install SubAlert Now
+        </button>
+
+        <div class="space-y-3 text-xs">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
+            <p class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="chrome" class="w-4 h-4 text-emerald-500"></i>
+              Android (Chrome / Edge)
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Open the hosted HTTPS link in <strong>Chrome</strong>.</li>
+              <li>Tap the <strong>⋮ Menu</strong> (top-right corner).</li>
+              <li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
+            <p class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="compass" class="w-4 h-4 text-indigo-500"></i>
+              iPhone / iPad (Safari)
+            </p>
+            <ol class="list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-300">
+              <li>Open the hosted HTTPS link in <strong>Safari</strong>.</li>
+              <li>Tap the <strong>Share</strong> button at the bottom.</li>
+              <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          Tip: For one-tap install &amp; offline mode, deploy the included <strong>subalert-pwa.zip</strong> folder to any free HTTPS host (like Netlify Drop or GitHub Pages).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <script>
+    // -------- Constants & Helpers --------
+    const STORAGE_KEY = 'subalert_data_v1';
+    const THEME_KEY = 'subalert_theme';
+    const CURRENCY_SYMBOLS = { BDT: '৳', USD: '$', EUR: '€', GBP: '£' };
+    // Approx exchange rates strictly for normalized monthly chart estimate
+    const TO_BDT_RATE = { BDT: 1, USD: 120, EUR: 130, GBP: 152 };
+
+    const CATEGORY_META = {
+      Entertainment: { icon: 'tv', bg: 'bg-pink-100 dark:bg-pink-950/60', text: 'text-pink-600 dark:text-pink-400', color: '#ec4899' },
+      Software:      { icon: 'cpu', bg: 'bg-indigo-100 dark:bg-indigo-950/60', text: 'text-indigo-600 dark:text-indigo-400', color: '#6366f1' },
+      Utility:       { icon: 'wifi', bg: 'bg-cyan-100 dark:bg-cyan-950/60', text: 'text-cyan-600 dark:text-cyan-400', color: '#06b6d4' },
+      Hosting:       { icon: 'globe', bg: 'bg-emerald-100 dark:bg-emerald-950/60', text: 'text-emerald-600 dark:text-emerald-400', color: '#10b981' },
+      Fitness:       { icon: 'dumbbell', bg: 'bg-orange-100 dark:bg-orange-950/60', text: 'text-orange-600 dark:text-orange-400', color: '#f97316' },
+      Other:         { icon: 'package', bg: 'bg-slate-100 dark:bg-slate-800', text: 'text-slate-600 dark:text-slate-300', color: '#64748b' },
+    };
+
+    function todayISO(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      return toISODate(d);
+    }
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalDate(iso) {
+      if (!iso) return new Date();
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d, 0, 0, 0, 0);
+    }
+
+    function getDaysLeft(isoDate) {
+      const now = new Date();
+      now.setHours(0, 0, 0, 0);
+      const target = parseLocalDate(isoDate);
+      return Math.round((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatDisplayDate(isoDate) {
+      const d = parseLocalDate(isoDate);
+      return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function formatCurrency(amount, currency = 'BDT') {
+      const sym = CURRENCY_SYMBOLS[currency] || '';
+      const num = Number(amount) || 0;
+      return `${sym}${num % 1 === 0 ? num.toLocaleString() : num.toFixed(2)}`;
+    }
+
+    function monthlyEquivalentBDT(sub) {
+      const price = Number(sub.price) || 0;
+      const bdt = price * (TO_BDT_RATE[sub.currency] || 1);
+      if (sub.cycle === 'monthly') return bdt;
+      if (sub.cycle === 'quarterly') return bdt / 3;
+      if (sub.cycle === 'yearly') return bdt / 12;
+      return 0; // One-time excluded from recurring monthly estimate
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function getStatusInfo(sub) {
+      const days = getDaysLeft(sub.date);
+      const windowDays = Number(sub.notifyDays) || 3;
+      if (days < 0) return { code: 'overdue', label: `Overdue ${Math.abs(days)}d`, badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border-rose-200 dark:border-rose-800', days };
+      if (days === 0) return { code: 'overdue', label: 'Expires Today!', badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border-rose-200 dark:border-rose-800', days };
+      if (days <= windowDays) return { code: 'due_soon', label: `In ${days} day${days > 1 ? 's' : ''}`, badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border-amber-200 dark:border-amber-800', days };
+      return { code: 'active', label: `In ${days} days`, badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/80 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800', days };
+    }
+
+    // -------- Default Sample Data --------
+    function defaultSubscriptions() {
+      return [
+        { id: 's1', name: 'Broadband Wi-Fi', date: todayISO(2), notifyDays: 5, price: 1200, currency: 'BDT', cycle: 'monthly', category: 'Utility', autoRenew: false, notes: 'Pay via bKash before due date' },
+        { id: 's2', name: 'Netflix Standard', date: todayISO(5), notifyDays: 7, price: 9.99, currency: 'USD', cycle: 'monthly', category: 'Entertainment', autoRenew: true, notes: 'Shared family plan' },
+        { id: 's3', name: 'ChatGPT Plus', date: todayISO(-1), notifyDays: 3, price: 20, currency: 'USD', cycle: 'monthly', category: 'Software', autoRenew: true, notes: 'Dual-currency card' },
+        { id: 's4', name: 'Domain Renewal (.com)', date: todayISO(18), notifyDays: 14, price: 1450, currency: 'BDT', cycle: 'yearly', category: 'Hosting', autoRenew: false, notes: 'Primary portfolio domain' },
+        { id: 's5', name: 'Gym Membership', date: todayISO(42), notifyDays: 7, price: 6000, currency: 'BDT', cycle: 'quarterly', category: 'Fitness', autoRenew: false, notes: 'Uttara fitness club' },
+        { id: 's6', name: 'Spotify Duo', date: todayISO(11), notifyDays: 3, price: 399, currency: 'BDT', cycle: 'monthly', category: 'Entertainment', autoRenew: true, notes: '' },
+      ];
+    }
+
+    // -------- State --------
+    let subscriptions = [];
+    let currentFilter = 'all';
+    let currentSort = 'soonest';
+    let currentSearch = '';
+    let activeTab = 'list';
+    let calCursor = new Date();
+    calCursor.setDate(1);
+    let selectedCalDate = null;
+    let bannerDismissed = false;
+    let deleteTargetId = null;
+    let categoryChartInstance = null;
+    let statusChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            subscriptions = parsed;
+            return;
+          }
+        }
+      } catch (e) { /* storage unavailable */ }
+      subscriptions = defaultSubscriptions();
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(subscriptions));
+      } catch (e) { /* storage unavailable */ }
+    }
+
+    // -------- Theme --------
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark') document.documentElement.classList.add('dark');
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      if (activeTab === 'analytics') renderCharts();
+    }
+
+    // -------- Notifications & Toasts --------
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const styles = {
+        info: 'border-indigo-200 dark:border-indigo-800 bg-white dark:bg-slate-900',
+        warn: 'border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/90',
+        error: 'border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/90',
+        success: 'border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/90',
+      };
+      const iconMap = { info: 'bell', warn: 'bell-ring', error: 'alert-circle', success: 'check-circle-2' };
+      const iconColor = { info: 'text-indigo-500', warn: 'text-amber-500', error: 'text-rose-500', success: 'text-emerald-500' };
+
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto toast-enter rounded-xl border shadow-lg p-3.5 flex items-start gap-2.5 ${styles[type] || styles.info}`;
+      el.innerHTML = `
+        <i data-lucide="${iconMap[type] || 'bell'}" class="w-4.5 h-4.5 shrink-0 mt-0.5 ${iconColor[type] || iconColor.info}"></i>
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(title)}</p>
+          <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(message)}</p>
+        </div>
+        <button class="toast-close text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      `;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons({ nodes: [el] });
+
+      const remove = () => el.remove();
+      el.querySelector('.toast-close').addEventListener('click', remove);
+      setTimeout(remove, 4800);
+    }
+
+    function sendBrowserNotification(title, body) {
+      try {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(title, { body });
+        }
+      } catch (e) { /* ignored in restricted preview */ }
+    }
+
+    function updateNotifButtonLabel() {
+      const label = document.getElementById('enableNotifLabel');
+      try {
+        if (!('Notification' in window)) {
+          label.textContent = 'In-App Alerts Active';
+          return;
+        }
+        if (Notification.permission === 'granted') label.textContent = 'Browser Alerts On';
+        else if (Notification.permission === 'denied') label.textContent = 'Alerts Blocked (In-App On)';
+        else label.textContent = 'Enable Browser Alerts';
+      } catch (e) {
+        label.textContent = 'In-App Alerts Active';
+      }
+    }
+
+    function requestBrowserNotifications() {
+      try {
+        if (!('Notification' in window)) {
+          showToast('In-App Alerts Ready', 'Browser notifications are not available here, so alerts will appear inside this app.', 'info');
+          return;
+        }
+        Notification.requestPermission().then(perm => {
+          updateNotifButtonLabel();
+          if (perm === 'granted') {
+            showToast('Notifications Enabled', 'You will receive alerts before renewal dates.', 'success');
+            sendBrowserNotification('SubAlert Active', 'Renewal reminders are now turned on.');
+          } else {
+            showToast('Permission Not Granted', 'No worries — in-app renewal alerts and badges stay active.', 'warn');
+          }
+        }).catch(() => {
+          showToast('In-App Alerts Active', 'Unable to open browser permission prompt here; in-app reminders are on.', 'info');
+        });
+      } catch (e) {
+        showToast('In-App Alerts Active', 'Alerts will appear directly in the app banner and bell drawer.', 'info');
+      }
+    }
+
+    function getAlerts() {
+      return subscriptions
+        .map(sub => ({ sub, info: getStatusInfo(sub) }))
+        .filter(item => item.info.code === 'overdue' || item.info.code === 'due_soon')
+        .sort((a, b) => a.info.days - b.info.days);
+    }
+
+    function triggerInitialAlerts() {
+      const alerts = getAlerts();
+      if (alerts.length > 0) {
+        const first = alerts[0];
+        const msg = alerts.length === 1
+          ? `${first.sub.name} — ${first.info.label}`
+          : `${first.sub.name} (${first.info.label}) + ${alerts.length - 1} more need attention.`;
+        showToast('Renewal Alert', msg, first.info.code === 'overdue' ? 'error' : 'warn');
+      }
+    }
+
+    // -------- Rendering --------
+    function renderAll() {
+      renderKPIs();
+      renderBannerAndBadge();
+      renderSubList();
+      renderNotifDrawer();
+      if (activeTab === 'calendar') renderCalendar();
+      if (activeTab === 'analytics') renderCharts();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderKPIs() {
+      const total = subscriptions.length;
+      const statuses = subscriptions.map(s => getStatusInfo(s).code);
+      const dueSoon = statuses.filter(c => c === 'due_soon').length;
+      const overdue = statuses.filter(c => c === 'overdue').length;
+      const monthlyBDT = subscriptions.reduce((sum, s) => sum + monthlyEquivalentBDT(s), 0);
+
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiDueSoon').textContent = dueSoon;
+      document.getElementById('kpiOverdue').textContent = overdue;
+      document.getElementById('kpiMonthly').textContent = `৳${Math.round(monthlyBDT).toLocaleString()}`;
+      document.getElementById('kpiMonthlySub').textContent = `≈ $${(monthlyBDT / 120).toFixed(0)}/mo est.`;
+    }
+
+    function renderBannerAndBadge() {
+      const alerts = getAlerts();
+      const badge = document.getElementById('notifBadge');
+      const banner = document.getElementById('alertBanner');
+
+      if (alerts.length > 0) {
+        badge.textContent = alerts.length > 9 ? '9+' : alerts.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (alerts.length > 0 && !bannerDismissed) {
+        const overdueCount = alerts.filter(a => a.info.code === 'overdue').length;
+        const dueCount = alerts.filter(a => a.info.code === 'due_soon').length;
+        const parts = [];
+        if (overdueCount) parts.push(`${overdueCount} overdue/today`);
+        if (dueCount) parts.push(`${dueCount} due soon`);
+        document.getElementById('alertBannerTitle').textContent = `${alerts.length} renewal reminder${alerts.length > 1 ? 's' : ''}: ${parts.join(', ')}`;
+        document.getElementById('alertBannerDesc').textContent = alerts.slice(0, 3).map(a => `${a.sub.name} (${a.info.label})`).join(' • ');
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function getFilteredSubscriptions() {
+      const q = currentSearch.trim().toLowerCase();
+      let list = subscriptions.filter(sub => {
+        const info = getStatusInfo(sub);
+        if (currentFilter === 'due_soon' && info.code !== 'due_soon') return false;
+        if (currentFilter === 'overdue' && info.code !== 'overdue') return false;
+        if (currentFilter === 'active' && info.code !== 'active') return false;
+        if (currentFilter === 'monthly' && sub.cycle !== 'monthly') return false;
+        if (currentFilter === 'yearly' && sub.cycle !== 'yearly') return false;
+        if (q) {
+          const hay = `${sub.name} ${sub.category} ${sub.notes || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (currentSort === 'soonest') return getDaysLeft(a.date) - getDaysLeft(b.date);
+        if (currentSort === 'latest') return getDaysLeft(b.date) - getDaysLeft(a.date);
+        if (currentSort === 'name') return a.name.localeCompare(b.name);
+        if (currentSort === 'price') return (Number(b.price) * (TO_BDT_RATE[b.currency] || 1)) - (Number(a.price) * (TO_BDT_RATE[a.currency] || 1));
+        return 0;
+      });
+      return list;
+    }
+
+    function renderSubList() {
+      const grid = document.getElementById('subGrid');
+      const empty = document.getElementById('emptyState');
+      const list = getFilteredSubscriptions();
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(sub => {
+        const info = getStatusInfo(sub);
+        const cat = CATEGORY_META[sub.category] || CATEGORY_META.Other;
+        const cycleLabel = sub.cycle === 'onetime' ? 'One-time' : sub.cycle.charAt(0).toUpperCase() + sub.cycle.slice(1);
+        const renewText = sub.autoRenew ? 'Auto-renew' : 'Manual';
+
+        return `
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3.5">
+            <div class="space-y-3">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-10 h-10 rounded-xl ${cat.bg} ${cat.text} flex items-center justify-center shrink-0">
+                    <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-bold truncate">${escapeHtml(sub.name)}</h3>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(sub.category)} • ${cycleLabel}</p>
+                  </div>
+                </div>
+                <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold border ${info.badge}">${info.label}</span>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div>
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Renewal / Expiry</p>
+                  <p class="text-sm font-semibold mt-0.5">${formatDisplayDate(sub.date)}</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Cost</p>
+                  <p class="text-sm font-bold mt-0.5">${sub.price ? formatCurrency(sub.price, sub.currency) : '—'}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  <i data-lucide="bell" class="w-3 h-3 text-indigo-500"></i>
+                  Alert ${sub.notifyDays}d before
+                </span>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${sub.autoRenew ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">
+                  <i data-lucide="${sub.autoRenew ? 'refresh-cw' : 'hand'}" class="w-3 h-3"></i>
+                  ${renewText}
+                </span>
+              </div>
+
+              ${sub.notes ? `<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 bg-slate-50 dark:bg-slate-800/50 rounded-lg px-2.5 py-1.5">${escapeHtml(sub.notes)}</p>` : ''}
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <button data-action="renew" data-id="${sub.id}" class="flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors ${sub.cycle === 'onetime' ? 'opacity-50 pointer-events-none' : ''}">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                Mark Renewed
+              </button>
+              <button data-action="edit" data-id="${sub.id}" title="Edit" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 transition-colors">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button data-action="delete" data-id="${sub.id}" title="Delete" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 transition-colors">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNotifDrawer() {
+      const container = document.getElementById('notifList');
+      const alerts = getAlerts();
+
+      if (alerts.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-500 flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-semibold">All caught up!</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">No subscriptions are inside their pre-expiry notification window right now.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = alerts.map(({ sub, info }) => {
+        const isOverdue = info.code === 'overdue';
+        return `
+          <div class="rounded-xl border p-3.5 ${isOverdue ? 'border-rose-200 dark:border-rose-800/80 bg-rose-50/70 dark:bg-rose-950/30' : 'border-amber-200 dark:border-amber-800/80 bg-amber-50/70 dark:bg-amber-950/30'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-sm font-bold">${escapeHtml(sub.name)}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${formatDisplayDate(sub.date)} • ${sub.price ? formatCurrency(sub.price, sub.currency) : 'No price set'}</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${info.badge}">${info.label}</span>
+            </div>
+            <div class="flex items-center justify-between mt-3 pt-2 border-t ${isOverdue ? 'border-rose-200/70 dark:border-rose-900' : 'border-amber-200/70 dark:border-amber-900'}">
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Reminder: ${sub.notifyDays}d before</span>
+              ${sub.cycle !== 'onetime' ? `<button data-action="renew" data-id="${sub.id}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Mark Renewed →</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------- Calendar --------
+    function renderCalendar() {
+      const year = calCursor.getFullYear();
+      const month = calCursor.getMonth();
+      document.getElementById('calMonthLabel').textContent = calCursor.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayStr = todayISO(0);
+
+      const subsByDate = {};
+      subscriptions.forEach(s => {
+        if (!subsByDate[s.date]) subsByDate[s.date] = [];
+        subsByDate[s.date].push(s);
+      });
+
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="h-14 sm:h-20 rounded-xl bg-slate-50/50 dark:bg-slate-950/30"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const items = subsByDate[iso] || [];
+        const isToday = iso === todayStr;
+        const isSelected = iso === selectedCalDate;
+
+        const dots = items.slice(0, 3).map(s => {
+          const st = getStatusInfo(s).code;
+          const color = st === 'overdue' ? 'bg-rose-500' : st === 'due_soon' ? 'bg-amber-500' : 'bg-indigo-500';
+          return `<span class="w-1.5 h-1.5 rounded-full ${color}"></span>`;
+        }).join('');
+
+        html += `
+          <button data-cal-date="${iso}" class="h-14 sm:h-20 p-1.5 rounded-xl border text-left flex flex-col justify-between transition-all ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/30 bg-indigo-50/60 dark:bg-indigo-950/40' : isToday ? 'border-indigo-300 dark:border-indigo-700 bg-indigo-50/30 dark:bg-indigo-950/20' : 'border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/60'}">
+            <span class="text-xs font-semibold ${isToday ? 'text-indigo-600 dark:text-indigo-400' : ''}">${d}</span>
+            <div class="space-y-0.5 overflow-hidden">
+              <div class="flex items-center gap-0.5">${dots}${items.length > 3 ? `<span class="text-[9px] text-slate-400">+${items.length - 3}</span>` : ''}</div>
+              ${items[0] ? `<p class="hidden sm:block text-[10px] font-medium truncate text-slate-600 dark:text-slate-300">${escapeHtml(items[0].name)}</p>` : ''}
+            </div>
+          </button>
+        `;
+      }
+
+      document.getElementById('calGrid').innerHTML = html;
+      renderCalDayPanel();
+    }
+
+    function renderCalDayPanel() {
+      const panel = document.getElementById('calDayPanel');
+      if (!selectedCalDate) { panel.classList.add('hidden'); return; }
+      panel.classList.remove('hidden');
+      document.getElementById('calDayTitle').textContent = `Renewals on ${formatDisplayDate(selectedCalDate)}`;
+      const items = subscriptions.filter(s => s.date === selectedCalDate);
+      const listEl = document.getElementById('calDayList');
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 dark:text-slate-400">No subscriptions due on this date.</p>`;
+      } else {
+        listEl.innerHTML = items.map(sub => {
+          const info = getStatusInfo(sub);
+          return `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div>
+                <p class="text-xs font-bold">${escapeHtml(sub.name)}</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${sub.price ? formatCurrency(sub.price, sub.currency) : 'No price'} • Alert ${sub.notifyDays}d before</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${info.badge}">${info.label}</span>
+                <button data-action="edit" data-id="${sub.id}" class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Edit</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // -------- Analytics Charts --------
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#cbd5e1' : '#475569';
+
+      // Category Spend
+      const catTotals = {};
+      subscriptions.forEach(s => {
+        const val = monthlyEquivalentBDT(s);
+        if (val > 0) catTotals[s.category] = (catTotals[s.category] || 0) + val;
+      });
+      const catLabels = Object.keys(catTotals);
+      const catValues = catLabels.map(k => Math.round(catTotals[k]));
+      const catColors = catLabels.map(k => (CATEGORY_META[k] || CATEGORY_META.Other).color);
+
+      if (categoryChartInstance) categoryChartInstance.destroy();
+      categoryChartInstance = new Chart(document.getElementById('categoryChart'), {
+        type: 'doughnut',
+        data: {
+          labels: catLabels.length ? catLabels : ['No recurring spend'],
+          datasets: [{
+            data: catValues.length ? catValues : [1],
+            backgroundColor: catColors.length ? catColors : ['#cbd5e1'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12, font: { size: 11 } } }
+          }
+        }
+      });
+
+      // Status breakdown
+      const counts = { overdue: 0, due_soon: 0, active: 0 };
+      subscriptions.forEach(s => { counts[getStatusInfo(s).code]++; });
+
+      if (statusChartInstance) statusChartInstance.destroy();
+      statusChartInstance = new Chart(document.getElementById('statusChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Overdue / Today', 'Due Soon (Alert)', 'Safe / Active'],
+          datasets: [{
+            label: 'Subscriptions',
+            data: [counts.overdue, counts.due_soon, counts.active],
+            backgroundColor: ['#f43f5e', '#f59e0b', '#10b981'],
+            borderRadius: 8,
+            maxBarThickness: 56
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 1, color: textColor }, grid: { color: isDark ? '#1e293b' : '#f1f5f9' } },
+            x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // -------- CRUD Operations --------
+    function openAddModal(prefillDate = null) {
+      document.getElementById('modalTitle').textContent = 'Add Subscription';
+      document.getElementById('subId').value = '';
+      document.getElementById('subForm').reset();
+      document.getElementById('subDate').value = prefillDate || todayISO(7);
+      document.getElementById('subNotifyDays').value = '3';
+      document.getElementById('subCurrency').value = 'BDT';
+      document.getElementById('subAutoRenew').checked = true;
+      document.getElementById('subModal').classList.remove('hidden');
+    }
+
+    function openEditModal(id) {
+      const sub = subscriptions.find(s => s.id === id);
+      if (!sub) return;
+      document.getElementById('modalTitle').textContent = 'Edit Subscription';
+      document.getElementById('subId').value = sub.id;
+      document.getElementById('subName').value = sub.name;
+      document.getElementById('subDate').value = sub.date;
+      document.getElementById('subNotifyDays').value = String(sub.notifyDays);
+      document.getElementById('subPrice').value = sub.price || '';
+      document.getElementById('subCurrency').value = sub.currency || 'BDT';
+      document.getElementById('subCycle').value = sub.cycle || 'monthly';
+      document.getElementById('subCategory').value = sub.category || 'Other';
+      document.getElementById('subAutoRenew').checked = !!sub.autoRenew;
+      document.getElementById('subNotes').value = sub.notes || '';
+      document.getElementById('subModal').classList.remove('hidden');
+    }
+
+    function closeSubModal() {
+      document.getElementById('subModal').classList.add('hidden');
+    }
+
+    function advanceDate(isoDate, cycle) {
+      const d = parseLocalDate(isoDate);
+      if (cycle === 'monthly') d.setMonth(d.getMonth() + 1);
+      else if (cycle === 'quarterly') d.setMonth(d.getMonth() + 3);
+      else if (cycle === 'yearly') d.setFullYear(d.getFullYear() + 1);
+      return toISODate(d);
+    }
+
+    function renewSubscription(id) {
+      const sub = subscriptions.find(s => s.id === id);
+      if (!sub || sub.cycle === 'onetime') return;
+      sub.date = advanceDate(sub.date, sub.cycle);
+      saveState();
+      bannerDismissed = false;
+      renderAll();
+      showToast('Subscription Renewed', `${sub.name} moved to ${formatDisplayDate(sub.date)}.`, 'success');
+    }
+
+    function promptDelete(id) {
+      const sub = subscriptions.find(s => s.id === id);
+      if (!sub) return;
+      deleteTargetId = id;
+      document.getElementById('deleteModalText').textContent = `This will remove "${sub.name}" (${formatDisplayDate(sub.date)}) from your tracker.`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    function confirmDelete() {
+      if (!deleteTargetId) return;
+      const target = subscriptions.find(s => s.id === deleteTargetId);
+      subscriptions = subscriptions.filter(s => s.id !== deleteTargetId);
+      deleteTargetId = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+      saveState();
+      renderAll();
+      if (target) showToast('Deleted', `${target.name} removed.`, 'info');
+    }
+
+    // -------- Export / Import --------
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(subscriptions, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `subalert-backup-${todayISO(0)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup Exported', 'Your subscription dates were saved as a JSON file.', 'success');
+    }
+
+    function importJSON(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data)) throw new Error('Invalid format');
+          subscriptions = data.filter(x => x && x.name && x.date).map(x => ({
+            id: x.id || `imp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            name: String(x.name),
+            date: String(x.date),
+            notifyDays: Number(x.notifyDays) || 3,
+            price: Number(x.price) || 0,
+            currency: CURRENCY_SYMBOLS[x.currency] ? x.currency : 'BDT',
+            cycle: ['monthly', 'quarterly', 'yearly', 'onetime'].includes(x.cycle) ? x.cycle : 'monthly',
+            category: CATEGORY_META[x.category] ? x.category : 'Other',
+            autoRenew: !!x.autoRenew,
+            notes: x.notes ? String(x.notes) : ''
+          }));
+          saveState();
+          bannerDismissed = false;
+          renderAll();
+          showToast('Import Complete', `Loaded ${subscriptions.length} subscriptions.`, 'success');
+        } catch (err) {
+          showToast('Import Failed', 'Please select a valid SubAlert JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // -------- Event Listeners --------
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    document.getElementById('addSubBtn').addEventListener('click', () => openAddModal());
+    document.getElementById('emptyAddBtn').addEventListener('click', () => openAddModal());
+    document.getElementById('closeSubModal').addEventListener('click', closeSubModal);
+    document.getElementById('cancelSubBtn').addEventListener('click', closeSubModal);
+    document.getElementById('exportBtn').addEventListener('click', exportJSON);
+    document.getElementById('enableNotifBtn').addEventListener('click', requestBrowserNotifications);
+
+    document.getElementById('notifBellBtn').addEventListener('click', () => {
+      document.getElementById('notifDrawer').classList.remove('hidden');
+      renderNotifDrawer();
+      if (window.lucide) lucide.createIcons();
+    });
+    document.getElementById('viewAlertsBtn').addEventListener('click', () => {
+      document.getElementById('notifDrawer').classList.remove('hidden');
+      renderNotifDrawer();
+      if (window.lucide) lucide.createIcons();
+    });
+    document.getElementById('closeNotifDrawer').addEventListener('click', () => {
+      document.getElementById('notifDrawer').classList.add('hidden');
+    });
+    document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+      bannerDismissed = true;
+      renderBannerAndBadge();
+    });
+
+    document.getElementById('testNotifBtn').addEventListener('click', () => {
+      showToast('Test Renewal Alert', 'Your Netflix subscription renews in 3 days! (Preview)', 'warn');
+      sendBrowserNotification('SubAlert Test', 'Your renewal notification system is working.');
+    });
+    document.getElementById('markAllReadBtn').addEventListener('click', () => {
+      bannerDismissed = false;
+      renderBannerAndBadge();
+      showToast('Alerts Refreshed', 'Banner and badge synced with current dates.', 'info');
+    });
+
+    document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+      deleteTargetId = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+    });
+    document.getElementById('confirmDeleteBtn').addEventListener('click', confirmDelete);
+
+    document.getElementById('subForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('subId').value;
+      const payload = {
+        id: id || `sub_${Date.now()}`,
+        name: document.getElementById('subName').value.trim(),
+        date: document.getElementById('subDate').value,
+        notifyDays: Number(document.getElementById('subNotifyDays').value) || 3,
+        price: Number(document.getElementById('subPrice').value) || 0,
+        currency: document.getElementById('subCurrency').value,
+        cycle: document.getElementById('subCycle').value,
+        category: document.getElementById('subCategory').value,
+        autoRenew: document.getElementById('subAutoRenew').checked,
+        notes: document.getElementById('subNotes').value.trim(),
+      };
+
+      if (id) {
+        const idx = subscriptions.findIndex(s => s.id === id);
+        if (idx !== -1) subscriptions[idx] = payload;
+        showToast('Updated', `${payload.name} saved.`, 'success');
+      } else {
+        subscriptions.push(payload);
+        const st = getStatusInfo(payload);
+        showToast(
+          st.code === 'active' ? 'Subscription Added' : 'Added — Upcoming Alert!',
+          `${payload.name} (${formatDisplayDate(payload.date)}) — ${st.label}.`,
+          st.code === 'overdue' ? 'error' : st.code === 'due_soon' ? 'warn' : 'success'
+        );
+      }
+
+      saveState();
+      bannerDismissed = false;
+      closeSubModal();
+      renderAll();
+    });
+
+    // Delegated actions for grid, drawer & calendar panel
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (btn) {
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        if (action === 'edit') openEditModal(id);
+        else if (action === 'delete') promptDelete(id);
+        else if (action === 'renew') renewSubscription(id);
+        return;
+      }
+      const calBtn = e.target.closest('[data-cal-date]');
+      if (calBtn) {
+        selectedCalDate = calBtn.dataset.calDate;
+        renderCalendar();
+      }
+    });
+
+    // Backdrop close
+    ['subModal', 'notifDrawer', 'deleteModal'].forEach(modalId => {
+      document.getElementById(modalId).addEventListener('click', e => {
+        if (e.target.id === modalId) e.target.classList.add('hidden');
+      });
+    });
+
+    // Search, Sort, Filters
+    document.getElementById('searchInput').addEventListener('input', e => {
+      currentSearch = e.target.value;
+      renderSubList();
+      if (window.lucide) lucide.createIcons();
+    });
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      currentSort = e.target.value;
+      renderSubList();
+      if (window.lucide) lucide.createIcons();
+    });
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        currentFilter = pill.dataset.filter;
+        document.querySelectorAll('.filter-pill').forEach(p => {
+          p.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors';
+        });
+        pill.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white transition-colors';
+        renderSubList();
+        if (window.lucide) lucide.createIcons();
+      });
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.className = 'tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+        });
+        btn.className = 'tab-btn active flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm';
+
+        document.getElementById('tabList').classList.toggle('hidden', activeTab !== 'list');
+        document.getElementById('tabCalendar').classList.toggle('hidden', activeTab !== 'calendar');
+        document.getElementById('tabAnalytics').classList.toggle('hidden', activeTab !== 'analytics');
+
+        if (activeTab === 'calendar') renderCalendar();
+        if (activeTab === 'analytics') renderCharts();
+        if (window.lucide) lucide.createIcons();
+      });
+    });
+
+    // Calendar navigation
+    document.getElementById('calPrev').addEventListener('click', () => { calCursor.setMonth(calCursor.getMonth() - 1); renderCalendar(); });
+    document.getElementById('calNext').addEventListener('click', () => { calCursor.setMonth(calCursor.getMonth() + 1); renderCalendar(); });
+    document.getElementById('calToday').addEventListener('click', () => {
+      calCursor = new Date();
+      calCursor.setDate(1);
+      selectedCalDate = todayISO(0);
+      renderCalendar();
+    });
+    document.getElementById('calDayAddBtn').addEventListener('click', () => openAddModal(selectedCalDate));
+
+    // Import JSON
+    document.getElementById('importInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) importJSON(file);
+      e.target.value = '';
+    });
+
+    // -------- PWA Install & Manifest --------
+    let deferredInstallPrompt = null;
+
+    function initDynamicManifest() { /* uses external ./manifest.json */ }
+
+    function isStandalonePWA() {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    }
+
+    function openInstallModal() {
+      const modal = document.getElementById('installModal');
+      const statusBox = document.getElementById('installStatusBox');
+      const nativeBtn = document.getElementById('triggerNativeInstallBtn');
+      statusBox.classList.toggle('hidden', !isStandalonePWA());
+      nativeBtn.classList.toggle('hidden', !deferredInstallPrompt);
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons({ nodes: [modal] });
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.add('ring-2', 'ring-indigo-400/40');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      document.getElementById('installModal').classList.add('hidden');
+      showToast('App Installed!', 'SubAlert has been added to your home screen.', 'success');
+    });
+
+    document.getElementById('installAppBtn').addEventListener('click', () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(choice => {
+          if (choice.outcome === 'accepted') deferredInstallPrompt = null;
+        }).catch(() => openInstallModal());
+      } else {
+        openInstallModal();
+      }
+    });
+    document.getElementById('triggerNativeInstallBtn').addEventListener('click', () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.finally(() => {
+        deferredInstallPrompt = null;
+        document.getElementById('installModal').classList.add('hidden');
+      });
+    });
+    document.getElementById('closeInstallModal').addEventListener('click', () => {
+      document.getElementById('installModal').classList.add('hidden');
+    });
+    document.getElementById('installModal').addEventListener('click', e => {
+      if (e.target.id === 'installModal') e.target.classList.add('hidden');
+    });
+
+    // -------- Firebase Cloud Messaging (FCM) & Firestore Sync --------
+    const FCM_STORAGE_KEY = 'subalert_fcm_config_v1';
+    const FCM_TOKEN_KEY = 'subalert_fcm_token_v1';
+    const DEVICE_ID_KEY = 'subalert_device_id_v1';
+    let firebaseReady = false;
+    let fcmMessaging = null;
+    let fcmDb = null;
+
+    function getDeviceId() {
+      try {
+        let id = localStorage.getItem(DEVICE_ID_KEY);
+        if (!id) {
+          id = 'dev_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+          localStorage.setItem(DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return 'dev_temp';
+      }
+    }
+
+    function loadFcmSettings() {
+      try {
+        const raw = localStorage.getItem(FCM_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function updateFcmUI(state, detailText = '', token = '') {
+      const dot = document.getElementById('fcmStatusDot');
+      const text = document.getElementById('fcmStatusText');
+      const btnLabel = document.getElementById('firebaseBtnLabel');
+      const discBtn = document.getElementById('fcmDisconnectBtn');
+      const tokenBox = document.getElementById('fcmTokenBox');
+      const tokenVal = document.getElementById('fcmTokenValue');
+
+      if (!dot || !text) return;
+      if (state === 'connected') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
+        text.textContent = detailText || 'Connected — Push Active';
+        if (btnLabel) btnLabel.textContent = 'Push Active';
+        discBtn.classList.remove('hidden');
+      } else if (state === 'saved') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        text.textContent = detailText || 'Config saved (host over HTTPS for live push)';
+        if (btnLabel) btnLabel.textContent = 'Firebase Saved';
+        discBtn.classList.remove('hidden');
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        text.textContent = detailText || 'Not configured yet';
+        if (btnLabel) btnLabel.textContent = 'Firebase Push';
+        discBtn.classList.add('hidden');
+      }
+
+      if (token) {
+        tokenBox.classList.remove('hidden');
+        tokenVal.textContent = token;
+      } else {
+        tokenBox.classList.add('hidden');
+        tokenVal.textContent = '';
+      }
+    }
+
+    function loadScriptOnce(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function ensureFirebaseSDK() {
+      if (window.firebase && window.firebase.messaging && window.firebase.firestore) return true;
+      await loadScriptOnce('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
+      await loadScriptOnce('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
+      await loadScriptOnce('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js');
+      return true;
+    }
+
+    async function syncSubscriptionsToCloud(silent = true) {
+      if (!fcmDb) {
+        if (!silent) showToast('Firebase Not Connected', 'Save your Firebase config first to sync subscriptions.', 'warn');
+        return false;
+      }
+      try {
+        const deviceId = getDeviceId();
+        let token = '';
+        try { token = localStorage.getItem(FCM_TOKEN_KEY) || ''; } catch (e) {}
+        await fcmDb.collection('subalert_devices').doc(deviceId).set({
+          deviceId,
+          fcmToken: token,
+          subscriptions: subscriptions.map(s => ({
+            id: s.id,
+            name: s.name,
+            date: s.date,
+            notifyDays: Number(s.notifyDays) || 3,
+            price: Number(s.price) || 0,
+            currency: s.currency || 'BDT',
+            cycle: s.cycle || 'monthly',
+            category: s.category || 'Other',
+            autoRenew: !!s.autoRenew
+          })),
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+        if (!silent) showToast('Cloud Synced', 'Subscriptions saved to Firestore for daily push alerts.', 'success');
+        return true;
+      } catch (err) {
+        if (!silent) showToast('Sync Failed', 'Check Firestore rules or your Firebase config.', 'error');
+        return false;
+      }
+    }
+
+    async function connectFirebase(settings, interactive = false) {
+      if (!settings || !settings.config || !settings.config.apiKey || !settings.config.projectId) {
+        updateFcmUI('idle');
+        return;
+      }
+
+      try {
+        await ensureFirebaseSDK();
+        if (!window.firebase.apps.length) {
+          window.firebase.initializeApp(settings.config);
+        }
+        try {
+          fcmDb = window.firebase.firestore();
+        } catch (e) {}
+
+        // Foreground message listener
+        if (window.firebase.messaging.isSupported) {
+          const supported = await window.firebase.messaging.isSupported();
+          if (supported) {
+            fcmMessaging = window.firebase.messaging();
+            fcmMessaging.onMessage(payload => {
+              const title = (payload.notification && payload.notification.title) || 'SubAlert Reminder';
+              const body = (payload.notification && payload.notification.body) || 'You have an upcoming subscription renewal.';
+              showToast(title, body, 'warn');
+            });
+          }
+        }
+
+        // Only register FCM SW & request token over HTTPS / localhost
+        const isSecureHost = location.protocol === 'https:' || location.hostname === 'localhost';
+        if (fcmMessaging && isSecureHost && 'serviceWorker' in navigator) {
+          if (interactive && 'Notification' in window) {
+            const perm = await Notification.requestPermission();
+            updateNotifButtonLabel();
+            if (perm !== 'granted') {
+              updateFcmUI('saved', 'Allow notifications in browser to receive FCM push');
+              if (interactive) showToast('Permission Needed', 'Please allow Notifications in your browser.', 'warn');
+              return;
+            }
+          }
+          if (!('Notification' in window) || Notification.permission !== 'granted') {
+            updateFcmUI('saved', 'Config saved — tap Save & Enable to grant push permission');
+            return;
+          }
+
+          let swReg = null;
+          try {
+            swReg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
+          } catch (e) {
+            updateFcmUI('saved', 'Deploy subalert-firebase-pwa.zip over HTTPS to activate SW push');
+            return;
+          }
+
+          const token = await fcmMessaging.getToken({
+            vapidKey: settings.vapidKey || undefined,
+            serviceWorkerRegistration: swReg
+          });
+
+          if (token) {
+            firebaseReady = true;
+            try { localStorage.setItem(FCM_TOKEN_KEY, token); } catch (e) {}
+            updateFcmUI('connected', 'Connected — FCM Push Active', token);
+            await syncSubscriptionsToCloud(true);
+            if (interactive) showToast('Firebase Push Active!', 'Device registered for background renewal alerts.', 'success');
+          } else {
+            updateFcmUI('saved', 'Config saved — check VAPID key');
+          }
+        } else {
+          updateFcmUI('saved', 'Config saved (host over HTTPS via Vercel for live push)');
+          if (interactive) showToast('Firebase Config Saved', 'Host the zip bundle on Vercel (HTTPS) to activate live background push.', 'info');
+        }
+      } catch (err) {
+        updateFcmUI('saved', 'Check Firebase config / HTTPS host');
+        if (interactive) showToast('Connection Error', err && err.message ? err.message : 'Invalid Firebase config.', 'error');
+      }
+    }
+
+    function openFirebaseModal() {
+      const saved = loadFcmSettings();
+      if (saved) {
+        document.getElementById('fcmConfigInput').value = JSON.stringify(saved.config, null, 2);
+        document.getElementById('fcmVapidInput').value = saved.vapidKey || '';
+      }
+      let token = '';
+      try { token = localStorage.getItem(FCM_TOKEN_KEY) || ''; } catch (e) {}
+      if (firebaseReady && token) updateFcmUI('connected', 'Connected — FCM Push Active', token);
+      else if (saved) updateFcmUI('saved', '', token);
+      else updateFcmUI('idle');
+
+      document.getElementById('firebaseModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons({ nodes: [document.getElementById('firebaseModal')] });
+    }
+
+    document.getElementById('firebaseSetupBtn').addEventListener('click', openFirebaseModal);
+    document.getElementById('closeFirebaseModal').addEventListener('click', () => {
+      document.getElementById('firebaseModal').classList.add('hidden');
+    });
+    document.getElementById('firebaseModal').addEventListener('click', e => {
+      if (e.target.id === 'firebaseModal') e.target.classList.add('hidden');
+    });
+
+    document.getElementById('firebaseConfigForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const rawJson = document.getElementById('fcmConfigInput').value.trim();
+      const vapidKey = document.getElementById('fcmVapidInput').value.trim();
+      let config;
+      try {
+        config = JSON.parse(rawJson);
+        if (!config.apiKey || !config.projectId) throw new Error('Missing apiKey or projectId');
+      } catch (err) {
+        showToast('Invalid JSON', 'Please paste a valid Firebase config JSON object.', 'error');
+        return;
+      }
+      const settings = { config, vapidKey };
+      try { localStorage.setItem(FCM_STORAGE_KEY, JSON.stringify(settings)); } catch (e) {}
+      await connectFirebase(settings, true);
+    });
+
+    document.getElementById('syncCloudBtn').addEventListener('click', () => syncSubscriptionsToCloud(false));
+
+    document.getElementById('fcmDisconnectBtn').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(FCM_STORAGE_KEY);
+        localStorage.removeItem(FCM_TOKEN_KEY);
+      } catch (e) {}
+      firebaseReady = false;
+      fcmMessaging = null;
+      fcmDb = null;
+      document.getElementById('fcmConfigInput').value = '';
+      document.getElementById('fcmVapidInput').value = '';
+      updateFcmUI('idle');
+      showToast('Disconnected', 'Firebase push settings removed from this browser.', 'info');
+    });
+
+    document.getElementById('copyFcmTokenBtn').addEventListener('click', () => {
+      const val = document.getElementById('fcmTokenValue').textContent;
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast('Copied', 'FCM token copied to clipboard.', 'success'))
+          .catch(() => fallbackCopy(val));
+      } else {
+        fallbackCopy(val);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Copied', 'FCM token copied.', 'success'); } catch (e) {}
+      ta.remove();
+    }
+
+    // Hook cloud sync into saveState()
+    const _origSaveState = saveState;
+    saveState = function() {
+      _origSaveState();
+      if (firebaseReady && fcmDb) syncSubscriptionsToCloud(true);
+    };
+
+
+    // -------- Backend API Config (MongoDB Express Server) --------
+    const BACKEND_API_URL = localStorage.getItem('subalert_api_url') ||
+      ((location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:')
+        ? 'http://localhost:5000/api'
+        : `${location.origin}/api`);
+
+    async function apiRequest(path, options = {}) {
+      const res = await fetch(`${BACKEND_API_URL}${path}`, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      if (!res.ok) throw new Error(`API ${res.status}`);
+      return res.json();
+    }
+
+    async function loadFromBackendIfAvailable() {
+      try {
+        const items = await apiRequest('/subscriptions');
+        if (Array.isArray(items) && items.length > 0) {
+          subscriptions = items;
+          _origSaveState();
+          renderAll();
+          showToast('MongoDB Connected', `Loaded ${items.length} subscriptions from backend.`, 'success');
+        }
+      } catch (e) {
+        // Offline or backend not started yet — seamlessly stays on localStorage
+      }
+    }
+
+    async function registerDeviceOnBackend(fcmToken) {
+      if (!fcmToken) return;
+      try {
+        await apiRequest('/devices/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            deviceId: getDeviceId(),
+            fcmToken,
+            userAgent: navigator.userAgent
+          })
+        });
+      } catch (e) {}
+    }
+
+    window.addEventListener('load', () => {
+      setTimeout(loadFromBackendIfAvailable, 500);
+    });
+
+    // -------- Init --------
+    const _savedFcm = loadFcmSettings();
+    if (_savedFcm) connectFirebase(_savedFcm, false);
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
+    initTheme();
+    loadState();
+    updateNotifButtonLabel();
+    renderAll();
+    setTimeout(triggerInitialAlerts, 350);
+  </script>
+</body>
+</html>
