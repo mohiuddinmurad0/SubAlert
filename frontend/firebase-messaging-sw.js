@@ -1,26 +1,11 @@
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
 
-firebase.initializeApp({
-  apiKey: 'YOUR_API_KEY',
-  authDomain: 'YOUR_PROJECT.firebaseapp.com',
-  projectId: 'YOUR_PROJECT_ID',
-  storageBucket: 'YOUR_PROJECT.appspot.com',
-  messagingSenderId: 'YOUR_SENDER_ID',
-  appId: 'YOUR_APP_ID'
-});
+// The page passes the saved Firebase config in the registration URL
+firebase.initializeApp(JSON.parse(new URL(self.location.href).searchParams.get('config')));
 
-const messaging = firebase.messaging();
-
-messaging.onBackgroundMessage(payload => {
-  const title = (payload.notification && payload.notification.title) || 'SubAlert Renewal Reminder';
-  const body = (payload.notification && payload.notification.body) || 'Check your upcoming subscription renewal.';
-  self.registration.showNotification(title, {
-    body,
-    icon: './icon-192.png',
-    badge: './icon-192.png'
-  });
-});
+// Initialising messaging is enough: the SDK displays the server's notification itself
+firebase.messaging();
 
 self.addEventListener('notificationclick', event => {
   event.notification.close();

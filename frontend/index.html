@@ -334,8 +334,13 @@
             <input id="subDate" type="date" required class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
           </div>
           <div>
+            <label for="subTime" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Renewal / Expiry Time</label>
+            <input id="subTime" type="time" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <div>
             <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Notify Me Before (Days) *</label>
             <select id="subNotifyDays" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+              <option value="0">On the same day</option>
               <option value="1">1 day before</option>
               <option value="2">2 days before</option>
               <option value="3" selected>3 days before</option>
@@ -345,6 +350,11 @@
               <option value="30">30 days before (1 month)</option>
             </select>
           </div>
+          <div>
+            <label for="subNotifyTime" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Notify Me At (Time) *</label>
+            <input id="subNotifyTime" type="time" required class="w-full px-3 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+          </div>
+          <p id="notifyPreview" class="sm:col-span-2 text-[11px] text-indigo-600 dark:text-indigo-400"></p>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -513,7 +523,7 @@
         </div>
 
         <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-          Deploy <strong>subalert-firebase-pwa.zip</strong> to Vercel and add your Firebase Admin key as an environment variable to trigger daily background push notifications automatically at 9:00 AM BST.
+          Deploy <strong>subalert-firebase-pwa.zip</strong> to Vercel and add your Firebase Admin key as an environment variable to receive background push notifications at the time you choose for each subscription.
         </p>
       </div>
     </div>
@@ -633,6 +643,46 @@
       return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
     }
 
+    const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
+    const DEFAULT_NOTIFY_TIME = '09:00';
+
+    function formatTime(time) {
+      const [h, m] = time.split(':').map(Number);
+      return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`;
+    }
+
+    function formatDateTime(sub) {
+      return formatDisplayDate(sub.date) + (sub.time ? `, ${formatTime(sub.time)}` : '');
+    }
+
+    // 0 is valid ("on the same day"), so `|| 3` cannot be used here
+    function toNotifyDays(value) {
+      if (value === null || value === undefined || value === '') return 3;
+      const n = Number(value);
+      return Number.isFinite(n) ? n : 3;
+    }
+
+    function formatReminder(sub) {
+      const days = toNotifyDays(sub.notifyDays);
+      return `${days === 0 ? 'Same day' : `${days}d before`}, ${formatTime(sub.notifyTime || DEFAULT_NOTIFY_TIME)}`;
+    }
+
+    function addDaysISO(isoDate, days) {
+      const d = parseLocalDate(isoDate);
+      d.setDate(d.getDate() + days);
+      return toISODate(d);
+    }
+
+    // Most recent reminder time at or before now, or null if reminders have not started.
+    // Keep in step with latestSlot() in backend/lib/schedule.js.
+    function latestSlot(sub, now = new Date()) {
+      const time = sub.notifyTime || DEFAULT_NOTIFY_TIME;
+      const today = toISODate(now);
+      const clock = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const slotDate = clock >= time ? today : addDaysISO(today, -1);
+      return slotDate >= addDaysISO(sub.date, -toNotifyDays(sub.notifyDays)) ? `${slotDate}T${time}` : null;
+    }
+
     function formatCurrency(amount, currency = 'BDT') {
       const sym = CURRENCY_SYMBOLS[currency] || '';
       const num = Number(amount) || 0;
@@ -659,7 +709,7 @@
 
     function getStatusInfo(sub) {
       const days = getDaysLeft(sub.date);
-      const windowDays = Number(sub.notifyDays) || 3;
+      const windowDays = toNotifyDays(sub.notifyDays);
       if (days < 0) return { code: 'overdue', label: `Overdue ${Math.abs(days)}d`, badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border-rose-200 dark:border-rose-800', days };
       if (days === 0) return { code: 'overdue', label: 'Expires Today!', badge: 'bg-rose-100 text-rose-700 dark:bg-rose-950/80 dark:text-rose-300 border-rose-200 dark:border-rose-800', days };
       if (days <= windowDays) return { code: 'due_soon', label: `In ${days} day${days > 1 ? 's' : ''}`, badge: 'bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border-amber-200 dark:border-amber-800', days };
@@ -680,6 +730,7 @@
 
     // -------- State --------
     let subscriptions = [];
+    let isFirstRun = false;
     let currentFilter = 'all';
     let currentSort = 'soonest';
     let currentSearch = '';
@@ -703,6 +754,7 @@
           }
         }
       } catch (e) { /* storage unavailable */ }
+      isFirstRun = true;
       subscriptions = defaultSubscriptions();
       saveState();
     }
@@ -759,12 +811,42 @@
       setTimeout(remove, 4800);
     }
 
-    function sendBrowserNotification(title, body) {
+    async function sendBrowserNotification(title, body, tag) {
       try {
-        if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification(title, { body });
-        }
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        const options = { body, icon: './icon-192.png' };
+        if (tag) options.tag = tag;
+        // Android only allows notifications through a service worker
+        const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+        if (reg && reg.active) await reg.showNotification(title, options);
+        else new Notification(title, options);
       } catch (e) { /* ignored in restricted preview */ }
+    }
+
+    // -------- Timed reminders while the app is open --------
+    const NOTIFIED_KEY = 'subalert_notified_v1';
+    const REMINDER_GRACE_MS = 5 * 60 * 1000; // background tabs run timers late
+    let notifiedTags = [];
+    try { notifiedTags = JSON.parse(localStorage.getItem(NOTIFIED_KEY)) || []; } catch (e) {}
+
+    // The tag identifies one reminder, so the local timer and server push never show it twice
+    function fireReminder(tag, title, body) {
+      if (tag) {
+        if (notifiedTags.includes(tag)) return;
+        notifiedTags = [...notifiedTags, tag].slice(-200);
+        try { localStorage.setItem(NOTIFIED_KEY, JSON.stringify(notifiedTags)); } catch (e) {}
+      }
+      showToast(title, body, 'warn');
+      sendBrowserNotification(title, body, tag);
+    }
+
+    function checkReminders() {
+      const now = new Date();
+      subscriptions.forEach(sub => {
+        const slot = latestSlot(sub, now);
+        if (!slot || now - new Date(slot) > REMINDER_GRACE_MS) return;
+        fireReminder(`subalert-${sub.id}-${slot}`, `${sub.name} — ${getStatusInfo(sub).label}`, `Renewal: ${formatDateTime(sub)}`);
+      });
     }
 
     function updateNotifButtonLabel() {
@@ -936,7 +1018,7 @@
               <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800/80">
                 <div>
                   <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Renewal / Expiry</p>
-                  <p class="text-sm font-semibold mt-0.5">${formatDisplayDate(sub.date)}</p>
+                  <p class="text-sm font-semibold mt-0.5">${escapeHtml(formatDateTime(sub))}</p>
                 </div>
                 <div class="text-right">
                   <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Cost</p>
@@ -947,7 +1029,7 @@
               <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                   <i data-lucide="bell" class="w-3 h-3 text-indigo-500"></i>
-                  Alert ${sub.notifyDays}d before
+                  Alert: ${escapeHtml(formatReminder(sub))}
                 </span>
                 <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${sub.autoRenew ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">
                   <i data-lucide="${sub.autoRenew ? 'refresh-cw' : 'hand'}" class="w-3 h-3"></i>
@@ -999,12 +1081,12 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <p class="text-sm font-bold">${escapeHtml(sub.name)}</p>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${formatDisplayDate(sub.date)} • ${sub.price ? formatCurrency(sub.price, sub.currency) : 'No price set'}</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">${escapeHtml(formatDateTime(sub))} • ${sub.price ? formatCurrency(sub.price, sub.currency) : 'No price set'}</p>
               </div>
               <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${info.badge}">${info.label}</span>
             </div>
             <div class="flex items-center justify-between mt-3 pt-2 border-t ${isOverdue ? 'border-rose-200/70 dark:border-rose-900' : 'border-amber-200/70 dark:border-amber-900'}">
-              <span class="text-[11px] text-slate-500 dark:text-slate-400">Reminder: ${sub.notifyDays}d before</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">Reminder: ${escapeHtml(formatReminder(sub))}</span>
               ${sub.cycle !== 'onetime' ? `<button data-action="renew" data-id="${sub.id}" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Mark Renewed →</button>` : ''}
             </div>
           </div>
@@ -1077,7 +1159,7 @@
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
               <div>
                 <p class="text-xs font-bold">${escapeHtml(sub.name)}</p>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400">${sub.price ? formatCurrency(sub.price, sub.currency) : 'No price'} • Alert ${sub.notifyDays}d before</p>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${sub.price ? formatCurrency(sub.price, sub.currency) : 'No price'} • Alert: ${escapeHtml(formatReminder(sub))}</p>
               </div>
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${info.badge}">${info.label}</span>
@@ -1155,12 +1237,27 @@
     }
 
     // -------- CRUD Operations --------
+    function updateNotifyPreview() {
+      const el = document.getElementById('notifyPreview');
+      const date = document.getElementById('subDate').value;
+      const notifyTime = document.getElementById('subNotifyTime').value;
+      if (!date || !notifyTime) { el.textContent = ''; return; }
+      const first = addDaysISO(date, -toNotifyDays(document.getElementById('subNotifyDays').value));
+      const when = `${formatDisplayDate(first)}, ${formatTime(notifyTime)}`;
+      el.textContent = new Date(`${first}T${notifyTime}`) < new Date()
+        ? `First reminder time (${when}) has passed. You will be reminded daily at ${formatTime(notifyTime)} until renewed.`
+        : `First reminder: ${when}, then daily until renewed.`;
+    }
+
     function openAddModal(prefillDate = null) {
       document.getElementById('modalTitle').textContent = 'Add Subscription';
       document.getElementById('subId').value = '';
       document.getElementById('subForm').reset();
       document.getElementById('subDate').value = prefillDate || todayISO(7);
+      document.getElementById('subTime').value = '09:00';
       document.getElementById('subNotifyDays').value = '3';
+      document.getElementById('subNotifyTime').value = DEFAULT_NOTIFY_TIME;
+      updateNotifyPreview();
       document.getElementById('subCurrency').value = 'BDT';
       document.getElementById('subAutoRenew').checked = true;
       document.getElementById('subModal').classList.remove('hidden');
@@ -1173,7 +1270,10 @@
       document.getElementById('subId').value = sub.id;
       document.getElementById('subName').value = sub.name;
       document.getElementById('subDate').value = sub.date;
-      document.getElementById('subNotifyDays').value = String(sub.notifyDays);
+      document.getElementById('subTime').value = sub.time || '';
+      document.getElementById('subNotifyDays').value = String(toNotifyDays(sub.notifyDays));
+      document.getElementById('subNotifyTime').value = sub.notifyTime || DEFAULT_NOTIFY_TIME;
+      updateNotifyPreview();
       document.getElementById('subPrice').value = sub.price || '';
       document.getElementById('subCurrency').value = sub.currency || 'BDT';
       document.getElementById('subCycle').value = sub.cycle || 'monthly';
@@ -1246,7 +1346,9 @@
             id: x.id || `imp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
             name: String(x.name),
             date: String(x.date),
-            notifyDays: Number(x.notifyDays) || 3,
+            time: TIME_PATTERN.test(x.time) ? x.time : '',
+            notifyDays: toNotifyDays(x.notifyDays),
+            notifyTime: TIME_PATTERN.test(x.notifyTime) ? x.notifyTime : DEFAULT_NOTIFY_TIME,
             price: Number(x.price) || 0,
             currency: CURRENCY_SYMBOLS[x.currency] ? x.currency : 'BDT',
             cycle: ['monthly', 'quarterly', 'yearly', 'onetime'].includes(x.cycle) ? x.cycle : 'monthly',
@@ -1308,6 +1410,10 @@
     });
     document.getElementById('confirmDeleteBtn').addEventListener('click', confirmDelete);
 
+    ['subDate', 'subNotifyDays', 'subNotifyTime'].forEach(fieldId => {
+      document.getElementById(fieldId).addEventListener('input', updateNotifyPreview);
+    });
+
     document.getElementById('subForm').addEventListener('submit', e => {
       e.preventDefault();
       const id = document.getElementById('subId').value;
@@ -1315,7 +1421,9 @@
         id: id || `sub_${Date.now()}`,
         name: document.getElementById('subName').value.trim(),
         date: document.getElementById('subDate').value,
-        notifyDays: Number(document.getElementById('subNotifyDays').value) || 3,
+        time: document.getElementById('subTime').value,
+        notifyDays: toNotifyDays(document.getElementById('subNotifyDays').value),
+        notifyTime: document.getElementById('subNotifyTime').value || DEFAULT_NOTIFY_TIME,
         price: Number(document.getElementById('subPrice').value) || 0,
         currency: document.getElementById('subCurrency').value,
         cycle: document.getElementById('subCycle').value,
@@ -1333,7 +1441,7 @@
         const st = getStatusInfo(payload);
         showToast(
           st.code === 'active' ? 'Subscription Added' : 'Added — Upcoming Alert!',
-          `${payload.name} (${formatDisplayDate(payload.date)}) — ${st.label}.`,
+          `${payload.name} (${formatDateTime(payload)}) — ${st.label}.`,
           st.code === 'overdue' ? 'error' : st.code === 'due_soon' ? 'warn' : 'success'
         );
       }
@@ -1587,7 +1695,9 @@
             id: s.id,
             name: s.name,
             date: s.date,
-            notifyDays: Number(s.notifyDays) || 3,
+            time: s.time || '',
+            notifyDays: toNotifyDays(s.notifyDays),
+            notifyTime: s.notifyTime || DEFAULT_NOTIFY_TIME,
             price: Number(s.price) || 0,
             currency: s.currency || 'BDT',
             cycle: s.cycle || 'monthly',
@@ -1602,6 +1712,17 @@
         if (!silent) showToast('Sync Failed', 'Check Firestore rules or your Firebase config.', 'error');
         return false;
       }
+    }
+
+    function waitForActiveWorker(reg) {
+      if (reg.active) return Promise.resolve();
+      const worker = reg.installing || reg.waiting;
+      return new Promise((resolve, reject) => {
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'activated') resolve();
+          else if (worker.state === 'redundant') reject(new Error('Service worker failed to install'));
+        });
+      });
     }
 
     async function connectFirebase(settings, interactive = false) {
@@ -1627,7 +1748,7 @@
             fcmMessaging.onMessage(payload => {
               const title = (payload.notification && payload.notification.title) || 'SubAlert Reminder';
               const body = (payload.notification && payload.notification.body) || 'You have an upcoming subscription renewal.';
-              showToast(title, body, 'warn');
+              fireReminder(payload.data && payload.data.tag, title, body);
             });
           }
         }
@@ -1651,7 +1772,12 @@
 
           let swReg = null;
           try {
-            swReg = await navigator.serviceWorker.register('./firebase-messaging-sw.js');
+            swReg = await navigator.serviceWorker.register(
+              `./firebase-messaging-sw.js?config=${encodeURIComponent(JSON.stringify(settings.config))}`,
+              // Own scope, otherwise this worker and sw.js replace each other
+              { scope: './firebase-cloud-messaging-push-scope' }
+            );
+            await waitForActiveWorker(swReg);
           } catch (e) {
             updateFcmUI('saved', 'Deploy subalert-firebase-pwa.zip over HTTPS to activate SW push');
             return;
@@ -1666,8 +1792,14 @@
             firebaseReady = true;
             try { localStorage.setItem(FCM_TOKEN_KEY, token); } catch (e) {}
             updateFcmUI('connected', 'Connected — FCM Push Active', token);
-            await syncSubscriptionsToCloud(true);
-            if (interactive) showToast('Firebase Push Active!', 'Device registered for background renewal alerts.', 'success');
+            syncSubscriptionsToCloud(true);
+            const synced = await registerDeviceOnBackend(token) && await syncToBackend();
+            if (!synced) {
+              updateFcmUI('saved', 'Push allowed, but the SubAlert backend is unreachable', token);
+              if (interactive) showToast('Backend Not Reachable', 'Reminders will only appear while the app is open.', 'warn');
+            } else if (interactive) {
+              showToast('Firebase Push Active!', 'Device registered for background renewal alerts.', 'success');
+            }
           } else {
             updateFcmUI('saved', 'Config saved — check VAPID key');
           }
@@ -1729,6 +1861,7 @@
         localStorage.removeItem(FCM_STORAGE_KEY);
         localStorage.removeItem(FCM_TOKEN_KEY);
       } catch (e) {}
+      apiRequest(`/devices/${getDeviceId()}`, { method: 'DELETE' }).catch(() => {});
       firebaseReady = false;
       fcmMessaging = null;
       fcmDb = null;
@@ -1763,6 +1896,7 @@
     saveState = function() {
       _origSaveState();
       if (firebaseReady && fcmDb) syncSubscriptionsToCloud(true);
+      if (firebaseReady) syncToBackend();
     };
 
 
@@ -1783,7 +1917,7 @@
 
     async function loadFromBackendIfAvailable() {
       try {
-        const items = await apiRequest('/subscriptions');
+        const items = await apiRequest('/subscriptions?deviceId=default');
         if (Array.isArray(items) && items.length > 0) {
           subscriptions = items;
           _origSaveState();
@@ -1796,7 +1930,7 @@
     }
 
     async function registerDeviceOnBackend(fcmToken) {
-      if (!fcmToken) return;
+      if (!fcmToken) return false;
       try {
         await apiRequest('/devices/register', {
           method: 'POST',
@@ -1806,11 +1940,32 @@
             userAgent: navigator.userAgent
           })
         });
-      } catch (e) {}
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // Sends this device's list to the server, which pushes reminders when the app is closed.
+    // Queued so that quick successive saves are applied in order. Notes stay on the device.
+    let backendSyncQueue = Promise.resolve();
+    function syncToBackend() {
+      const body = JSON.stringify({
+        deviceId: getDeviceId(),
+        subscriptions: subscriptions.map(({ id, name, date, time, notifyDays, notifyTime, price, currency, cycle, category, autoRenew }) => ({
+          id, name, date, time, notifyDays, notifyTime, price, currency, cycle, category, autoRenew,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+        }))
+      });
+      backendSyncQueue = backendSyncQueue
+        .then(() => apiRequest('/subscriptions/sync', { method: 'PUT', body }))
+        .then(() => true, () => false);
+      return backendSyncQueue;
     }
 
     window.addEventListener('load', () => {
-      setTimeout(loadFromBackendIfAvailable, 500);
+      // Only a new browser imports the server's shared list; otherwise local edits would be lost
+      if (isFirstRun) setTimeout(loadFromBackendIfAvailable, 500);
     });
 
     // -------- Init --------
@@ -1822,6 +1977,8 @@
     updateNotifButtonLabel();
     renderAll();
     setTimeout(triggerInitialAlerts, 350);
+    checkReminders();
+    setInterval(checkReminders, 10000);
   </script>
 </body>
 </html>

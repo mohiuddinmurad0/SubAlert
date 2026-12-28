@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { DEFAULT_NOTIFY_TIME, TIME_PATTERN } = require('../lib/schedule');
 
 const subscriptionSchema = new mongoose.Schema(
   {
@@ -10,6 +11,25 @@ const subscriptionSchema = new mongoose.Schema(
     date: {
       type: String, // ISO YYYY-MM-DD
       required: true,
+      match: /^\d{4}-\d{2}-\d{2}$/,
+    },
+    time: {
+      type: String, // Renewal time HH:MM (24h), empty when unknown
+      default: '',
+      match: TIME_PATTERN,
+    },
+    notifyTime: {
+      type: String, // Reminder time HH:MM (24h)
+      default: DEFAULT_NOTIFY_TIME,
+      match: TIME_PATTERN,
+    },
+    timezone: {
+      type: String, // IANA name; empty falls back to APP_TIMEZONE
+      default: '',
+    },
+    lastNotifiedSlot: {
+      type: String, // Last reminder slot sent, YYYY-MM-DDTHH:MM
+      default: '',
     },
     notifyDays: {
       type: Number,
@@ -50,6 +70,10 @@ const subscriptionSchema = new mongoose.Schema(
       type: String,
       default: 'default',
       index: true,
+    },
+    clientId: {
+      type: String, // Id used by the browser that synced this item
+      default: '',
     },
   },
   {
