@@ -26,7 +26,13 @@ Open `SubAlert/frontend/index.html` using VS Code **Live Server** (or deploy `fr
   `localStorage.setItem('subalert_api_url', 'https://your-backend-url.com/api')`
 
 ## 3. Enable Background Firebase Push Notifications
-1. Add `FIREBASE_SERVICE_ACCOUNT_JSON` to `backend/.env` (or your hosting platform env vars).
-2. Replace placeholders in `frontend/firebase-messaging-sw.js` with your Firebase Web App config.
-3. Open the app, click **Firebase Push**, paste your config + VAPID key, and enable push notifications.
+1. Add `FIREBASE_SERVICE_ACCOUNT` to `backend/.env` (or your hosting platform env vars).
+2. Open the app, click **Firebase Push**, paste your Web App config + VAPID key, and enable push notifications.
+
+## 4. Reminder Timing
+Each subscription has its own reminder time. Reminders repeat daily at that time until it is marked renewed.
+- **App open:** the browser shows the reminder itself.
+- **App closed:** the backend must check every minute. `npm start` on an always-on server does this automatically.
+- **Vercel / serverless:** there is no background process, and the cron in `vercel.json` runs only once a day. Have an external scheduler (e.g. cron-job.org) call `/api/cron/tick` every minute with the header `Authorization: Bearer <CRON_SECRET>`.
+
 # SubAlert
